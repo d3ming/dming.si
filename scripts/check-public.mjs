@@ -51,11 +51,16 @@ for (const tree of trees)
   checkEntries(git(["ls-tree", "-r", "-z", tree]), false);
 
 const eventBase = process.env.PUBLIC_CHECK_BASE;
+const outgoingHead = git([
+  "rev-parse",
+  "--verify",
+  `${process.env.PUBLIC_CHECK_HEAD || "HEAD"}^{commit}`,
+]).trim();
 const base =
   eventBase && !/^0+$/.test(eventBase)
     ? git(["rev-parse", "--verify", `${eventBase}^{commit}`]).trim()
-    : git(["merge-base", "HEAD", "origin/main"]).trim();
-const emails = git(["log", `${base}..HEAD`, "--format=%ae%n%ce"])
+    : git(["merge-base", outgoingHead, "origin/main"]).trim();
+const emails = git(["log", `${base}..${outgoingHead}`, "--format=%ae%n%ce"])
   .trim()
   .split("\n")
   .filter(Boolean);
