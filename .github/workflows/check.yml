@@ -20,6 +20,9 @@ jobs:
       - run: npm ci
       - run: npx --no-install playwright install --with-deps chromium
       - run: make check
+        env:
+          PUBLIC_CHECK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PUBLIC_CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5
