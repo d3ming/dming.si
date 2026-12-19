@@ -8,9 +8,11 @@ context belong elsewhere. A draft excluded from a website build would still be
 public in this repository.
 
 Before staging, review new content, images, and metadata for disclosure. Commit
-with GitHub's no-reply email address. `make public-check` rejects tracked
-private/runtime paths, machine-specific home paths, and commit identities
-outside GitHub's no-reply domain. It runs inside `make check` locally and in CI.
+with GitHub's no-reply email address. `make public-check` checks the staged tree
+and every tree reachable from HEAD for private/runtime paths, non-regular files
+and machine-specific home paths. It checks outgoing commit identities against
+the event base in CI and the common ancestor with `origin/main` locally. It
+runs inside `make check` locally and in CI.
 Binary assets still require human review; a scanner cannot decide whether a
 photo or a paragraph is appropriate to publish.
 
