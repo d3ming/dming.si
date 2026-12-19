@@ -59,9 +59,9 @@ After production approval:
 make publish
 ```
 
-This refuses an absent or differently named Vercel link, runs the full local
-gate, and invokes `vercel --prod --yes`. It does not change DNS, create a GitHub
-repo, or retire the old site. No other command deploys.
+This requires the expected Vercel link and a clean checkout. It runs the full
+local gate, then invokes `vercel --prod --yes` on an archive of the checked
+commit with the project link. The upload source excludes ignored local files.
 
 After deployment, verify the returned URL and `https://dming.si` in a browser:
 identity, both projects, all social links, mobile layout, and unknown-page
